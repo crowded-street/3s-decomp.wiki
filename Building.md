@@ -6,7 +6,9 @@ To build the PS2 binary do the following:
 
     ```bash
     pip install -r tools/requirements-python.txt
-    sudo apt-get update && sudo apt-get install -y $(cat tools/requirements-debian.txt)
+    sudo dpkg --add-architecture i386
+    sudo apt-get update
+    sudo apt-get install -y $(cat tools/requirements-debian.txt)
     make setup_tools
     ```
 
