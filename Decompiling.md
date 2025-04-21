@@ -15,7 +15,7 @@ The project is set up to allow decompiling single functions. You are free to cho
 
 There is no need to decompile PS2 SDK and GCC files. SDK decompilation is outside the scope of this project.
 
-SF Anniversary Collection uses CRI Middleware. Though it is necessary to decompile CRI to enable ports, not all CRI functions are actually used in the game. For a list of CRI functions to decompile and their decompilation status see [cri-progress.md](cri-progress.md).
+SF Anniversary Collection uses CRI Middleware. Though it is necessary to decompile CRI to enable ports, not all CRI functions are actually used in the game. For a list of CRI functions to decompile and their decompilation status see [cri-progress.md](https://github.com/apstygo/sfiii-decomp/blob/main/cri-progress.md).
 
 # Creating a C file
 
