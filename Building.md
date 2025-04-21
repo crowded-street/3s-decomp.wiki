@@ -1,26 +1,68 @@
-To build the PS2 binary do the following:
+# Cloning
 
-0. (Optional) This repo assumes a Linux environment. If you're on macOS use Docker with the provided `Dockerfile`.
+```bash
+git clone --recurse-submodules https://github.com/apstygo/sfiii-decomp
+cd sfiii-decomp
+```
 
-1. Install dependencies.
+# Setting up the environment
+
+## Linux
+
+1. Enable i386 architecture support and install packages.
 
     ```bash
-    pip install -r tools/requirements-python.txt
     sudo dpkg --add-architecture i386
     sudo apt-get update
     sudo apt-get install -y $(cat tools/requirements-debian.txt)
+    ```
+
+2. Install Python dependencies.
+
+    ```bash
+    python3 -m venv .venv
+    source .venv/bin/activate
+    pip install -r tools/requirements-python.txt
+    ```
+
+3. Download build tools.
+
+    ```bash
     make setup_tools
     ```
 
-2. Put `THIRD_U.BIN` from your copy of the game in the root folder.
+## MacOS
 
-3. Run `splat`.
+1. Use the provided Dockerfile.
+
+    ```bash
+    docker build --tag sfiii-build:latest --build-arg USER=$USER .
+    docker run --rm -it -v $(pwd):/sfiii sfiii-build /bin/bash
+    ```
+
+2. Activate Python venv.
+
+    ```bash
+    source /tools/.venv/bin/activate
+    ```
+
+3. Download build tools.
+
+    ```bash
+    make setup_tools
+    ```
+
+# Building
+
+1. Put `THIRD_U.BIN` from your copy of the game in the root folder.
+
+2. Run `splat`.
 
     ```bash
     make split
     ```
 
-4. Build.
+3. Build.
 
     ```bash
     make build -j
