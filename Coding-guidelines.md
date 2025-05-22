@@ -6,6 +6,7 @@
   - [Use decimal integers for shifts](#use-decimal-integers-for-shifts)
 - [Functions](#functions)
   - [Initialize local variables if possible](#initialize-local-variables-if-possible)
+  - [Don't use void to denote empty parameter list](#dont-use-void-to-denote-empty-parameter-list)
 
 ## General rules
 
@@ -194,4 +195,16 @@ b = 5;
 // Good ✅
 s32 a = 10;
 s32 b = 5;
+```
+
+### Don't use void to denote empty parameter list
+
+#### Examples
+
+```c
+// Bad ❌
+s32 get_offset(void);
+
+// Good ✅
+s32 get_offset();
 ```
