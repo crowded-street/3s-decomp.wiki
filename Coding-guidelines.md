@@ -3,6 +3,7 @@
   - [Explicitly mark fallthroughs and empty blocks with comments](#explicitly-mark-fallthroughs-and-empty-blocks-with-comments)
   - [Don't use unnecessary unsigned integer literals](#dont-use-unnecessary-unsigned-integer-literals)
   - [Remove auto-generated comments](#remove-auto-generated-comments)
+  - [Use decimal integers for shifts](#use-decimal-integers-for-shifts)
 - [Functions](#functions)
   - [Initialize local variables if possible](#initialize-local-variables-if-possible)
 
@@ -160,6 +161,18 @@ switch (bits->bitdepth) { /* irregular */
 // Good ✅
 switch (bits->bitdepth) {
     ...
+```
+
+### Use decimal integers for shifts
+
+#### Examples
+
+```c
+// Bad ❌
+s8 a = (color >> 0x18) & 0xFF;
+
+// Good ✅
+s8 a = (color >> 24) & 0xFF;
 ```
 
 ## Functions
