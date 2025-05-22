@@ -126,7 +126,7 @@ case 2:
 
 ```c
 // Bad ❌
-void my_func() {) 
+void my_func() {}
 
 // Good ✅
 void my_func() {
