@@ -31,7 +31,7 @@ cd sfiii-decomp
     make setup_tools
     ```
 
-## MacOS
+## macOS
 
 1. Use the provided Dockerfile.
 
@@ -54,6 +54,8 @@ cd sfiii-decomp
 
 # Building
 
+## Building for PS2
+
 1. Put `THIRD_U.BIN` from your copy of the game in the root folder.
 
 2. Run `splat`.
@@ -69,3 +71,17 @@ cd sfiii-decomp
     ```
 
 If everything's okay you'll see the message `Files match ✅`.
+
+## Building for modern platforms
+
+1. Build for your platform (Windows is not supported yet).
+
+    ```bash
+    make PLATFORM=[linux,macos] build -j
+    ```
+
+2. (Optional) Run the executable.
+
+    ```bash
+    build/anniversary/<platform>/sf33rd
+    ```
